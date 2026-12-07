@@ -45,6 +45,22 @@
         pulp_site_target_distribution_version: "{{ hostvars[groups['pulp_site'][0]]['ansible_facts']['distribution_version'] }}"
       when: appliances_mode != 'configure'
 
+- hosts: builder
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Ensure psi=1 on boot
+      ansible.builtin.include_role:
+        name: stackhpc.linux.grubcmdline
+      vars:
+        kernel_cmdline: "{{ grubcmdline_kernel_cmdline }}"
+        kernel_cmdline_remove: "{{ grubcmdline_kernel_cmdline_remove }}"
+  handlers:
+    - name: reboot  # noqa: name[casing]
+      ansible.builtin.debug:
+        msg: no need to reboot when building
+
+
 - import_playbook: bootstrap.yml
 
 - hosts: doca
@@ -106,6 +122,15 @@
   ansible.builtin.import_playbook: "{{ hook_path if hook_path | exists else 'noop.yml' }}"
   when: hook_path | exists
 
+- name: Install SystemTap
+  become: true
+  hosts: systemtap
+  tags: systemtap
+  tasks:
+    - ansible.builtin.import_role:
+        name: systemtap
+        tasks_from: install.yml
+
 - import_playbook: extras.yml
 
 # TODO: is this the right place?
@@ -142,12 +167,19 @@
       ansible.builtin.include_role:
         name: rebuild
         tasks_from: install.yml
+      when: "'rebuild' in group_names"
 
     - name: Install OpenHPC
       ansible.builtin.import_role:
         name: stackhpc.openhpc
         tasks_from: install-ohpc.yml
       when: "'openhpc' in group_names"
+
+    - name: Install slurmrestd_proxy dependencies
+      ansible.builtin.include_role:
+        name: slurmrestd_proxy
+        tasks_from: install.yml
+      when: "'slurmrestd_proxy' in group_names"
 
     # - import_playbook: portal.yml
     - name: Install Open OnDemand server and apps
@@ -280,6 +312,58 @@
   when: hook_path | exists
 
 - import_playbook: final.yml
+
+- name: Cleanup dubious files with respect to security
+  hosts: builder
+  become: true
+  gather_facts: true
+  tags: sbom
+  tasks:
+    - name: Cleanup /tmp # noqa: no-changed-when
+      ansible.builtin.shell: rm -rvf /tmp/*
+    - name: Delete files triggering vulnerability scans
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: # NB: items here MUST have a justification!
+        # ondemand install: raised at https://github.com/OSC/ondemand/security/advisories/GHSA-f7j8-ppqm-m5vw
+        # All declared not to be an issue by Open Ondemand as relevant packages not installed
+        - "/opt/ood/ondemand/root/usr/share/gems/3.3/ondemand/{{ ondemand_package_version }}-1/gems/bootstrap_form-2.7.0/test/dummy/Gemfile.lock"
+        - "/opt/ood/ondemand/root/usr/share/gems/3.3/ondemand/{{ ondemand_package_version }}-1/gems/bootstrap_form-5.0.0/demo/yarn.lock"
+        - /var/www/ood/apps/sys/dashboard/node_modules/data-confirm-modal/Gemfile.lock
+        # chrony role: only used for role dev, venv never created on disk
+        - /etc/ansible-init/playbooks/roles/mrlesmithjr.chrony/poetry.lock
+        - /etc/ansible-init/playbooks/roles/mrlesmithjr.chrony/requirements.txt
+        - /etc/ansible-init/playbooks/roles/mrlesmithjr.chrony/requirements-dev.txt
+        # netbox collection: only used for role dev
+        - /usr/lib/ansible-init/lib/python3.9/site-packages/ansible_collections/netbox/netbox/poetry.lock
+        # esbuild in OOD
+        - /var/www/ood/apps/sys/dashboard/node_modules/@esbuild/linux-x64/bin/esbuild
+        - /usr/lib/rstudio-server/bin/quarto/bin/tools/x86_64/esbuild
+    - name: Delete unwanted packages
+      ansible.builtin.dnf:
+        name: "{{ appliances_packages_uninstall }}"
+        state: absent
+    - name: Replace rclone with a no-op script
+      ansible.builtin.copy:
+        content: |
+          #!/bin/sh
+          echo "The rclone executable has been removed in ansible-slurm-appliance images due to too many security warnings." 1>&2
+          exit 1
+        dest: /usr/bin/rclone
+        owner: root
+        group: root
+        mode: "0555"
+    - name: Remove packages for or dependent on old kernels
+      # needs to be before generate-sbom.yml
+      ansible.builtin.command: dnf -y remove --oldinstallonly
+      register: oldkern
+      changed_when: "'No old installonly packages' not in oldkern.stderr"
+      failed_when:
+        - oldkern.rc != 0
+        - "'No old installonly packages' not in oldkern.stderr"
+
+- import_playbook: generate-sbom.yml
 
 - hosts: builder
   become: true

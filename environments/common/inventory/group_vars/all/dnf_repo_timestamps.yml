@@ -5,8 +5,8 @@ dnf_repos_default:
       pulp_timestamp: 20231104T015751
       repo_file: ceph
     '9':
-      pulp_path: centos/9-stream/storage/x86_64/ceph-reef
-      pulp_timestamp: 20260323T214106
+      pulp_path: ceph/rpm-squid/el9/x86_64
+      pulp_timestamp: 20261012T203035
       repo_file: ceph
   OpenHPC:
     '8':
@@ -20,34 +20,34 @@ dnf_repos_default:
   OpenHPC-updates:
     '8':
       pulp_path: OpenHPC/2/updates/EL_8
-      pulp_timestamp: 20260622T230143
+      pulp_timestamp: 20260913T201954
       repo_file: OpenHPC
     '9':
       pulp_path: OpenHPC/3/updates/EL_9
-      pulp_timestamp: 20260608T213434
+      pulp_timestamp: 20260913T201954
       repo_file: OpenHPC
   TurboVNC:
     '8':
       pulp_path: turbovnc/x86_64
-      pulp_timestamp: 20260206T202735
+      pulp_timestamp: 20261123T201648
       repo_file: TurboVNC
     '9':
       pulp_path: turbovnc/x86_64
-      pulp_timestamp: 20260206T202735
+      pulp_timestamp: 20261123T201648
       repo_file: TurboVNC
   TurboVNC-source:
     '8':
       pulp_path: turbovnc/srpms
-      pulp_timestamp: 20260206T202735
+      pulp_timestamp: 20261123T201648
       repo_file: TurboVNC
     '9':
       pulp_path: turbovnc/srpms
-      pulp_timestamp: 20260206T202735
+      pulp_timestamp: 20261123T201648
       repo_file: TurboVNC
   appstream:
     '8.10':
       pulp_path: rocky/8.10/AppStream/x86_64/os
-      pulp_timestamp: 20260816T213221
+      pulp_timestamp: 20261126T201615
       repo_file: Rocky-AppStream
     '9.4':
       pulp_path: rocky/9.4/AppStream/x86_64/os
@@ -67,12 +67,16 @@ dnf_repos_default:
       repo_file: rocky
     '9.8':
       pulp_path: rocky/9.8/AppStream/x86_64/os
-      pulp_timestamp: 20260816T211058
+      pulp_timestamp: 20261110T202644
+      repo_file: rocky
+    '9.9':
+      pulp_path: rocky/9.9/AppStream/x86_64/os
+      pulp_timestamp: 20261126T202527
       repo_file: rocky
   appstream-source:
     '8.10':
       pulp_path: rocky/8.10/AppStream/source/tree
-      pulp_timestamp: 20260814T210050
+      pulp_timestamp: 20261126T201646
       repo_file: Rocky-Sources
     '9.6':
       pulp_path: rocky/9.6/AppStream/source/tree
@@ -84,12 +88,16 @@ dnf_repos_default:
       repo_file: rocky
     '9.8':
       pulp_path: rocky/9.8/AppStream/source/tree
-      pulp_timestamp: 20260815T212637
+      pulp_timestamp: 20261110T203222
+      repo_file: rocky
+    '9.9':
+      pulp_path: rocky/9.9/AppStream/source/tree
+      pulp_timestamp: 20261126T203347
       repo_file: rocky
   baseos:
     '8.10':
       pulp_path: rocky/8.10/BaseOS/x86_64/os
-      pulp_timestamp: 20260816T213221
+      pulp_timestamp: 20261126T201615
       repo_file: Rocky-BaseOS
     '9.4':
       pulp_path: rocky/9.4/BaseOS/x86_64/os
@@ -109,12 +117,25 @@ dnf_repos_default:
       repo_file: rocky
     '9.8':
       pulp_path: rocky/9.8/BaseOS/x86_64/os
-      pulp_timestamp: 20260816T220309
+      pulp_timestamp: 20261110T203509
+      repo_file: rocky
+    '9.9':
+      pulp_path: rocky/9.9/BaseOS/x86_64/os
+      pulp_timestamp: 20261126T203600
+      repo_file: rocky
+  baseos-debuginfo:
+    '8.10':
+      pulp_path: rocky/8.10/security/x86_64/debug/tree
+      pulp_timestamp: 20261127T085248
+      repo_file: Rocky-Debuginfo
+    '9.9':
+      pulp_path: rocky/9.9/security/x86_64/debug/tree
+      pulp_timestamp: 20261127T085248
       repo_file: rocky
   baseos-source:
     '8.10':
       pulp_path: rocky/8.10/BaseOS/source/tree
-      pulp_timestamp: 20260816T204938
+      pulp_timestamp: 20261126T201646
       repo_file: Rocky-Sources
     '9.6':
       pulp_path: rocky/9.6/BaseOS/source/tree
@@ -126,7 +147,11 @@ dnf_repos_default:
       repo_file: rocky
     '9.8':
       pulp_path: rocky/9.8/BaseOS/source/tree
-      pulp_timestamp: 20260814T212942
+      pulp_timestamp: 20261106T203317
+      repo_file: rocky
+    '9.9':
+      pulp_path: rocky/9.9/BaseOS/source/tree
+      pulp_timestamp: 20261126T203347
       repo_file: rocky
   cernvmfs_cfg:
     '8':
@@ -149,16 +174,16 @@ dnf_repos_default:
   cernvmfs_pkgs:
     '8':
       pulp_path: cvmfs/EL/8/x86_64
-      pulp_timestamp: 20260504T205116
+      pulp_timestamp: 20261124T202205
       repo_file: cvmfs
     '9':
       pulp_path: cvmfs/EL/9/x86_64
-      pulp_timestamp: 20260504T205116
+      pulp_timestamp: 20261124T202205
       repo_file: cvmfs
   crb:
     '8.10':
       pulp_path: rocky/8.10/PowerTools/x86_64/os
-      pulp_timestamp: 20260816T213221
+      pulp_timestamp: 20261126T201615
       repo_file: Rocky-PowerTools
       repo_name: powertools
     '9.4':
@@ -179,12 +204,16 @@ dnf_repos_default:
       repo_file: rocky
     '9.8':
       pulp_path: rocky/9.8/CRB/x86_64/os
-      pulp_timestamp: 20260816T211058
+      pulp_timestamp: 20261110T202644
+      repo_file: rocky
+    '9.9':
+      pulp_path: rocky/9.9/CRB/x86_64/os
+      pulp_timestamp: 20261126T202527
       repo_file: rocky
   crb-source:
     '8.10':
       pulp_path: rocky/8.10/PowerTools/source/tree
-      pulp_timestamp: 20260804T223706
+      pulp_timestamp: 20261124T201604
       repo_file: Rocky-Sources
       repo_name: powertools-source
     '9.6':
@@ -197,16 +226,20 @@ dnf_repos_default:
       repo_file: rocky
     '9.8':
       pulp_path: rocky/9.8/CRB/source/tree
-      pulp_timestamp: 20260727T215716
+      pulp_timestamp: 20261030T203045
+      repo_file: rocky
+    '9.9':
+      pulp_path: rocky/9.9/CRB/source/tree
+      pulp_timestamp: 20261121T202341
       repo_file: rocky
   epel:
     '8':
       pulp_path: epel/8/Everything/x86_64
-      pulp_timestamp: 20260816T212205
+      pulp_timestamp: 20261126T202551
       repo_file: epel
     '9':
       pulp_path: epel/9/Everything/x86_64
-      pulp_timestamp: 20260816T212205
+      pulp_timestamp: 20261126T202551
       repo_file: epel
   epel-cisco-openh264:
     '9':
@@ -216,11 +249,11 @@ dnf_repos_default:
   epel-source:
     '8':
       pulp_path: epel/8/Everything/source/tree
-      pulp_timestamp: 20260815T211107
+      pulp_timestamp: 20261126T202551
       repo_file: epel
     '9':
       pulp_path: epel/9/Everything/source/tree
-      pulp_timestamp: 20260816T212205
+      pulp_timestamp: 20261126T202551
       repo_file: epel
   extras:
     '8.10':
@@ -245,12 +278,16 @@ dnf_repos_default:
       repo_file: rocky-extras
     '9.8':
       pulp_path: rocky/9.8/extras/x86_64/os
-      pulp_timestamp: 20260528T220059
+      pulp_timestamp: 20261007T202950
+      repo_file: rocky-extras
+    '9.9':
+      pulp_path: rocky/9.9/extras/x86_64/os
+      pulp_timestamp: 20261125T203209
       repo_file: rocky-extras
   extras-source:
     '8.10':
       pulp_path: rocky/8.10/extras/source/tree
-      pulp_timestamp: 20260710T211745
+      pulp_timestamp: 20261125T202013
       repo_file: Rocky-Sources
     '9.6':
       pulp_path: rocky/9.6/extras/source/os
@@ -262,23 +299,36 @@ dnf_repos_default:
       repo_file: rocky-extras
     '9.8':
       pulp_path: rocky/9.8/extras/source/tree
-      pulp_timestamp: 20260528T220844
+      pulp_timestamp: 20261007T203650
+      repo_file: rocky-extras
+    '9.9':
+      pulp_path: rocky/9.9/extras/source/tree
+      pulp_timestamp: 20261125T203933
       repo_file: rocky-extras
   grafana:
     '8':
       pulp_path: grafana/oss/rpm
-      pulp_timestamp: 20260810T203144
+      pulp_timestamp: 20261125T200946
       repo_file: grafana
     '9':
       pulp_path: grafana/oss/rpm
-      pulp_timestamp: 20260810T203144
+      pulp_timestamp: 20261125T200946
       repo_file: grafana
   ondemand-web:
     '8':
       pulp_path: ondemand/4.1/web/el8/x86_64
-      pulp_timestamp: 20260803T205243
+      pulp_timestamp: 20260903T201749
       repo_file: ondemand-web
     '9':
       pulp_path: ondemand/4.1/web/el9/x86_64
-      pulp_timestamp: 20260707T211425
+      pulp_timestamp: 20260903T201749
       repo_file: ondemand-web
+  security:
+    '8.10':
+      pulp_path: rocky/8.10/security/x86_64/os
+      pulp_timestamp: 20261125T201828
+      repo_file: Rocky-Security
+    '9.9':
+      pulp_path: rocky/9.9/security/x86_64/os
+      pulp_timestamp: 20261125T203209
+      repo_file: rocky-security
