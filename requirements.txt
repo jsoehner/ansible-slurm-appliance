@@ -75,7 +75,7 @@ python-slugify==8.0.4
 pytokens==0.4.1
 PyYAML==6.0.3
 referencing==0.37.0
-requests==2.31.0
+requests==2.33.0
 requestsexceptions==1.4.0
 resolvelib==1.0.1
 rfc3986==2.0.0
