@@ -1,5 +1,5 @@
 ansible-compat==26.3.0
-ansible-core==2.16.14
+ansible-core==2.16.19rc1
 ansible-lint==25.12.2
 arrow==1.4.0
 attrs==25.4.0
